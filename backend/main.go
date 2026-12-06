@@ -337,8 +337,6 @@ func main() {
 			"https://portfolio-website-under-tail.vercel.app",
 			"https://shoyahoriuchi.com",
 			"https://www.shoyahoriuchi.com",
-			"https://shoyahoriuchi.me",
-			"https://www.shoyahoriuchi.me",
 		},
 		AllowedMethods:   []string{"GET", "POST", "OPTIONS"},
 		AllowedHeaders:   []string{"Content-Type"},

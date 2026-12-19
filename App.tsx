@@ -844,7 +844,7 @@ const App: React.FC = () => {
 
         {/* Main Display Area */}
         <div
-          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} h-[640px] md:h-[480px] p-4 md:p-6 bg-black overflow-hidden`}
+          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} min-h-[420px] md:h-[480px] p-4 md:p-6 bg-black overflow-hidden`}
           onClick={() => { if (isTyping()) skipTyping(); }}
         >
           {(view !== ViewState.INTRO) && (

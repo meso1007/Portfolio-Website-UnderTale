@@ -185,7 +185,7 @@ export const ArchiveEnding: React.FC<ArchiveEndingProps> = ({ onStay, onReturnTi
     const showChoices = step === 3;
 
     return createPortal(
-        <div className="fixed inset-0 z-[120] bg-black overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Archive ending" className="fixed inset-0 z-[120] bg-black overflow-y-auto">
             {/* Full-screen click surface */}
             <button
                 type="button"

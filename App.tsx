@@ -13,7 +13,7 @@ import { SecretView } from './views/SecretView';
 import { Ending } from './components/Ending';
 import pixelUser from './assets/pixel-user.webp';
 import { Typewriter } from './components/Typewriter';
-import { playEncounterSequence, playMenuMove, ensureContext, playDamage, playSave, playGlitch, playConfirm, playSelect, playHeartbeat } from './utils/sound';
+import { playEncounterSequence, playMenuMove, ensureContext, playDamage, playSave, playGlitch, playConfirm, playSelect, playHeartbeat, isSfxMuted, toggleSfxMuted } from './utils/sound';
 import { SavePoint } from './components/SavePoint';
 import { BgmTrack, isBgmMuted, startBgm, setBgmTrack, toggleBgmMuted } from './utils/bgm';
 import { isTyping, skipTyping } from './utils/typing';
@@ -129,6 +129,7 @@ const App: React.FC = () => {
   const [transitioning, setTransitioning] = useState<boolean>(false);
   const [ending, setEnding] = useState<EndingType | null>(null);
   const [bgmMuted, setBgmMutedState] = useState<boolean>(isBgmMuted());
+  const [sfxMuted, setSfxMutedState] = useState<boolean>(isSfxMuted());
   const [blockedMessage, setBlockedMessage] = useState<string | null>(null);
   const [routeFlash, setRouteFlash] = useState<boolean>(false);
   const [routeFlip, setRouteFlip] = useState<boolean>(false);
@@ -426,6 +427,14 @@ const App: React.FC = () => {
     }
   };
 
+  const handleToggleSfx = () => {
+    const nextMuted = toggleSfxMuted();
+    setSfxMutedState(nextMuted);
+    if (!nextMuted) {
+      playConfirm();
+    }
+  };
+
   // Handle view change with sequence tracking
   const handleViewChange = (newView: ViewState) => {
     if (ending) return;
@@ -587,8 +596,11 @@ const App: React.FC = () => {
               {/* Avatar Column */}
               <div className="flex flex-col items-center gap-6 shrink-0 mx-auto md:mx-0 overflow-visible">
                 <div className="relative group overflow-visible">
-                  <div
+                  <button
+                    type="button"
                     onClick={handleAvatarClick}
+                    disabled={isGenocide}
+                    aria-label={isGenocide ? undefined : 'Talk to the developer'}
                     title={isGenocide ? undefined : 'Talk to me'}
                     className={`mx-auto w-48 h-48 sm:w-72 sm:h-72 md:w-52 md:h-52 lg:w-52 lg:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
                     style={{
@@ -612,7 +624,7 @@ const App: React.FC = () => {
                         }}
                       />
                     )}
-                  </div>
+                  </button>
 
                   {/* Important hint marker */}
                   {avatarImportant && !isGenocide && (
@@ -787,14 +799,27 @@ const App: React.FC = () => {
       {/* Save Point (Guestbook) */}
       <SavePoint />
 
-      {/* BGM toggle */}
-      <button
-        onClick={handleToggleBgm}
-        className={`fixed bottom-4 left-6 z-40 font-pixel text-xs hover:text-ut-yellow transition-colors ${isGenocide ? 'text-ut-red' : 'text-gray-500'}`}
-        title="Toggle BGM (M)"
-      >
-        ♪ BGM: {bgmMuted ? 'OFF' : 'ON'}
-      </button>
+      {/* Audio controls */}
+      <div className={`fixed bottom-4 left-6 z-40 flex items-center gap-5 font-pixel text-xs ${isGenocide ? 'text-ut-red' : 'text-gray-500'}`}>
+        <button
+          type="button"
+          onClick={handleToggleBgm}
+          className="hover:text-ut-yellow transition-colors"
+          title="Toggle BGM (M)"
+          aria-label={`Toggle background music (currently ${bgmMuted ? 'off' : 'on'})`}
+        >
+          ♪ BGM: {bgmMuted ? 'OFF' : 'ON'}
+        </button>
+        <button
+          type="button"
+          onClick={handleToggleSfx}
+          className="hover:text-ut-yellow transition-colors"
+          title="Toggle sound effects"
+          aria-label={`Toggle sound effects (currently ${sfxMuted ? 'off' : 'on'})`}
+        >
+          ♪ SFX: {sfxMuted ? 'OFF' : 'ON'}
+        </button>
+      </div>
 
       {/* Main Container */}
       <div className="w-full max-w-4xl flex flex-col gap-6 relative z-10">

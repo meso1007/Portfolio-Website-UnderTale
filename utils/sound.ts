@@ -25,17 +25,44 @@ export const ensureContext = async () => {
 
 // Shared SFX bus so every effect sits at a consistent level against the BGM.
 const SFX_MASTER_VOLUME = 0.6;
+const SFX_STORAGE_KEY = 'undertale_sfx_muted';
 let sfxGain: GainNode | null = null;
 let sfxGainContext: AudioContext | null = null;
+let sfxMuted = false;
+
+try {
+  sfxMuted = typeof localStorage !== 'undefined' && localStorage.getItem(SFX_STORAGE_KEY) === 'true';
+} catch {
+  sfxMuted = false;
+}
 
 const getSfxGain = (ctx: AudioContext): GainNode => {
   if (!sfxGain || sfxGainContext !== ctx) {
     sfxGain = ctx.createGain();
     sfxGainContext = ctx;
-    sfxGain.gain.value = SFX_MASTER_VOLUME;
+    sfxGain.gain.value = sfxMuted ? 0 : SFX_MASTER_VOLUME;
     sfxGain.connect(ctx.destination);
   }
   return sfxGain;
+};
+
+export const isSfxMuted = (): boolean => sfxMuted;
+
+export const setSfxMuted = (muted: boolean): void => {
+  sfxMuted = muted;
+  try {
+    localStorage.setItem(SFX_STORAGE_KEY, String(muted));
+  } catch {
+    // ignore storage errors
+  }
+  if (sfxGain) {
+    sfxGain.gain.value = muted ? 0 : SFX_MASTER_VOLUME;
+  }
+};
+
+export const toggleSfxMuted = (): boolean => {
+  setSfxMuted(!sfxMuted);
+  return sfxMuted;
 };
 
 // 1. The Alert Sound (!)

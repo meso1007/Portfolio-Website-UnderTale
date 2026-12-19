@@ -127,6 +127,18 @@ export const SecretView: React.FC<SecretViewProps> = ({ route, onClose }) => {
         return () => document.body.removeAttribute('data-modal');
     }, [showResetConfirm, showEnding]);
 
+    useEffect(() => {
+        if (!showResetConfirm) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                setShowResetConfirm(false);
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [showResetConfirm]);
+
     if (isGenocide) {
         return (
             <div className="h-full flex flex-col items-center justify-center text-center">
@@ -599,12 +611,15 @@ export const SecretView: React.FC<SecretViewProps> = ({ route, onClose }) => {
                     onClick={() => { playConfirm(); setShowResetConfirm(false); }}
                 >
                     <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="reset-dialog-title"
                         className="w-full max-w-md border-4 border-ut-red bg-black p-6"
                         onClick={(event) => event.stopPropagation()}
                     >
                         <div className="flex items-center gap-3 mb-4">
                             <AlertTriangle size={20} className="text-ut-red" />
-                            <h3 className="font-8bit text-ut-red text-sm">DELETE LOCAL DATA?</h3>
+                            <h3 id="reset-dialog-title" className="font-8bit text-ut-red text-sm">DELETE LOCAL DATA?</h3>
                         </div>
                         <div className="space-y-2 font-pixel text-gray-300 text-sm mb-6">
                             <p>* Visit count, reset count, guestbook cache, achievements and BGM preference will be erased.</p>

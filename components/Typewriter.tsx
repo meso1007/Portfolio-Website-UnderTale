@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { playText } from '../utils/sound';
 import { beginTyping, onSkipTyping } from '../utils/typing';
+import { prefersReducedMotion } from '../utils/motion';
 
 interface TypewriterProps {
   text: string;
@@ -24,9 +25,16 @@ export const Typewriter: React.FC<TypewriterProps> = ({
 
   // Reset when text changes
   useEffect(() => {
-    setDisplayedText('');
-    indexRef.current = 0;
     if (timerRef.current) window.clearInterval(timerRef.current);
+    indexRef.current = 0;
+
+    if (prefersReducedMotion()) {
+      setDisplayedText(text);
+      if (onComplete) onComplete();
+      return;
+    }
+
+    setDisplayedText('');
 
     let finished = false;
     const endTyping = beginTyping();

@@ -14,8 +14,9 @@ An interactive, UNDERTALE-inspired portfolio for **Shoya Horiuchi**, a full-stac
 - **Guestbook (Save Point)** — messages stored in Notion through a Vercel Function
 - **Three routes** — Neutral, Pacifist (spare the developer), and Genocide (attack five times)
 - **Developer Room** — hidden route with a terminal, jukebox, hidden archive, achievements and the `ENDING`
-- **Audio** — original chiptune BGM generated in code plus Web Audio sound effects (no audio files)
+- **Audio** — original chiptune BGM generated in code plus Web Audio sound effects (no audio files); BGM and SFX can be muted independently
 - **Controls** — `←↑↓→` / `WASD` move, `Z` / `Enter` / `Space` confirm, `X` / `Esc` back, `M` toggle BGM
+- **Accessibility** — respects `prefers-reduced-motion`, visible keyboard focus, dialog roles and labels
 - **Responsive** — tuned layouts for mobile, `sm`, `md`, and `lg+`
 - **SEO** — title/description, canonical, Open Graph, Twitter Card, JSON-LD, `robots.txt`, `sitemap.xml`
 

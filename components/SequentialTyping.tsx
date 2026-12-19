@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Typewriter } from './Typewriter';
 import { onSkipTyping } from '../utils/typing';
+import { prefersReducedMotion } from '../utils/motion';
 
 interface SequentialTypingProps {
   lines: string[];
@@ -37,12 +38,14 @@ export const SequentialTyping: React.FC<SequentialTypingProps> = ({
     return <div className={className} />;
   }
 
+  const reduced = prefersReducedMotion();
+
   return (
     <div className={className}>
       {lines.map((line, index) => {
         const lineClass = `block ${lineClassName} ${accentFrom !== undefined && index >= accentFrom ? accentClassName : ''}`;
 
-        if (index < revealed) {
+        if (reduced || index < revealed) {
           return (
             <span key={index} className={lineClass}>
               {line}

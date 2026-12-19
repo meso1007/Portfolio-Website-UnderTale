@@ -27,7 +27,7 @@ export const Ending: React.FC<EndingProps> = ({ type, onReturnTitle }) => {
   };
 
   return createPortal(
-    <div className={`fixed inset-0 z-[100] bg-black flex items-center justify-center p-6 ${isGenocide ? 'scanlines' : ''}`}>
+    <div role="dialog" aria-modal="true" aria-label="Pacifist ending" className={`fixed inset-0 z-[100] bg-black flex items-center justify-center p-6 ${isGenocide ? 'scanlines' : ''}`}>
       <div className="w-full max-w-xl text-center">
         {isGenocide ? (
           <>

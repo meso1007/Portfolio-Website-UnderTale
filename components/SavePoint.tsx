@@ -173,6 +173,8 @@ export const SavePoint: React.FC = () => {
     <>
       {/* The Yellow Star */}
       <button
+        type="button"
+        aria-label="Open Save Point guestbook"
         className="fixed bottom-4 right-8 text-ut-yellow animate-pulse hover:scale-110 transition-transform z-40 group"
         onClick={handleOpen}
         onMouseEnter={() => playMenuMove()}
@@ -186,7 +188,22 @@ export const SavePoint: React.FC = () => {
       {/* The Save Modal */}
       {isOpen && createPortal(
         <div className="fixed inset-0 bg-black/80 z-[130] flex items-center justify-center p-4">
-          <div className="w-full max-w-lg border-4 border-white bg-black p-6 relative">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={view === 'MENU' ? 'Save Point' : view === 'THANKS' ? 'Feedback sent' : 'Guestbook'}
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                handleClose();
+                return;
+              }
+              // Keep global keyboard shortcuts from firing behind the modal.
+              event.stopPropagation();
+            }}
+            className="w-full max-w-lg border-4 border-white bg-black p-6 relative"
+          >
 
             {/* Header */}
             <div className="flex justify-between items-baseline mb-6 border-b-2 border-white pb-2">
@@ -270,7 +287,7 @@ export const SavePoint: React.FC = () => {
                     className="hidden"
                   />
                   {formError && (
-                    <p className="font-pixel text-xs text-ut-red">{formError}</p>
+                    <p role="alert" className="font-pixel text-xs text-ut-red">{formError}</p>
                   )}
                   <button
                     type="submit"

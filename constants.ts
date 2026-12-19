@@ -25,10 +25,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'p3',
     name: 'CARTES',
-    description: 'An AI that reverse-engineers your goal into a learning roadmap, then quizzes you at every step.',
+    description: 'An AI that reverse-engineers your goal into a learning roadmap, then quizzes you at every step. (Japanese UI)',
     tech: ['Next.js', 'TypeScript', 'Go', 'Echo', 'PostgreSQL', 'Supabase', 'Gemini API', 'Docker'],
     stats: { atk: 85, def: 70 },
-    link: 'https://github.com/meso1007/logic-latch',
+    link: 'https://github.com/meso1007/Cartes',
     demo: 'https://cartes-three.vercel.app',
     image: '/projects/cartes.webp',
   },

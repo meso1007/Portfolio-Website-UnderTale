@@ -590,14 +590,14 @@ const App: React.FC = () => {
       case ViewState.INTRO:
         return (
           <div className={`flex flex-col h-full justify-center transition-all duration-100 ${isAttacked ? 'animate-shake' : ''}`}>
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12 mb-6 overflow-visible">
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-12 mb-6 overflow-visible">
               {/* Avatar Column */}
               <div className="flex flex-col items-center gap-6 shrink-0 mx-auto md:mx-0 overflow-visible">
                 <div className="relative group overflow-visible">
                   <div
                     onClick={handleAvatarClick}
                     title={isGenocide ? undefined : 'Talk to me'}
-                    className={`w-40 h-40 md:w-52 md:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
+                    className={`w-32 h-32 md:w-52 md:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
                     style={{
                       filter: isAttacked ? 'sepia(1) saturate(5) hue-rotate(-50deg) contrast(1.5)' : 'none',
                       transform: isAttacked ? 'translateX(-4px)' : 'none'
@@ -636,7 +636,7 @@ const App: React.FC = () => {
 
                   {/* Speech Bubble - Undertale Style */}
                   {!isGenocide && (avatarMessage || showSpeechBubble) && (
-                    <div className="absolute z-20 pointer-events-none left-1/2 -translate-x-1/2 -top-16 w-max max-w-[220px] md:left-full md:top-0 md:ml-4 md:translate-x-0 md:max-w-none">
+                    <div className="absolute z-20 pointer-events-none left-1/2 -translate-x-1/2 top-2 w-max max-w-[220px] md:left-full md:top-0 md:ml-4 md:translate-x-0 md:max-w-none">
                       <div className={`bg-black border-2 px-4 py-2 rounded-lg shadow-lg ${avatarImportant ? 'border-ut-yellow shadow-[0_0_20px_rgba(250,204,21,0.5)]' : 'border-white'}`}>
                         <span className={`font-pixel text-sm ${avatarImportant ? 'text-ut-yellow' : 'text-white'}`}>
                           * {avatarMessage ?? getVisitMessage(visitCount)}
@@ -651,7 +651,7 @@ const App: React.FC = () => {
                   )}
 
                   {/* Name Tag */}
-                  <div className={`relative z-10 mx-auto mt-2 w-40 md:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
+                  <div className={`relative z-10 mx-auto mt-2 w-32 md:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
                     <span className={`font-8bit text-[9px] md:text-xs leading-tight ${isGenocide ? 'text-ut-red' : 'text-ut-yellow'} uppercase`}>
                       {isGenocide ? 'ENEMY' : PLAYER_ROLE}
                     </span>
@@ -844,7 +844,7 @@ const App: React.FC = () => {
 
         {/* Main Display Area */}
         <div
-          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} h-[620px] md:h-[480px] p-4 md:p-6 bg-black overflow-hidden`}
+          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} h-[640px] md:h-[480px] p-4 md:p-6 bg-black overflow-hidden`}
           onClick={() => { if (isTyping()) skipTyping(); }}
         >
           {(view !== ViewState.INTRO) && (

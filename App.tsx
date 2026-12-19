@@ -590,14 +590,14 @@ const App: React.FC = () => {
       case ViewState.INTRO:
         return (
           <div className={`flex flex-col h-full justify-center transition-all duration-100 ${isAttacked ? 'animate-shake' : ''}`}>
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-12 mb-6 overflow-visible">
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-12 mb-4 overflow-visible">
               {/* Avatar Column */}
               <div className="flex flex-col items-center gap-6 shrink-0 mx-auto md:mx-0 overflow-visible">
                 <div className="relative group overflow-visible">
                   <div
                     onClick={handleAvatarClick}
                     title={isGenocide ? undefined : 'Talk to me'}
-                    className={`w-32 h-32 md:w-52 md:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
+                    className={`mx-auto w-32 h-32 md:w-52 md:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
                     style={{
                       filter: isAttacked ? 'sepia(1) saturate(5) hue-rotate(-50deg) contrast(1.5)' : 'none',
                       transform: isAttacked ? 'translateX(-4px)' : 'none'
@@ -651,7 +651,7 @@ const App: React.FC = () => {
                   )}
 
                   {/* Name Tag */}
-                  <div className={`relative z-10 mx-auto mt-2 w-32 md:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
+                  <div className={`relative z-10 mx-auto mt-2 w-40 md:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
                     <span className={`font-8bit text-[9px] md:text-xs leading-tight ${isGenocide ? 'text-ut-red' : 'text-ut-yellow'} uppercase`}>
                       {isGenocide ? 'ENEMY' : PLAYER_ROLE}
                     </span>
@@ -677,7 +677,7 @@ const App: React.FC = () => {
               </div>
 
               {/* Stats / Bio Section */}
-              <div className="flex-1 space-y-4 max-w-md w-full pt-2">
+              <div className="flex-1 space-y-4 max-w-md w-full pt-[18px]">
                 <div className={`border-b ${isGenocide ? 'border-ut-red' : 'border-white/20'} pb-2`}>
                   <h1 className={`font-8bit text-2xl md:text-3xl ${isGenocide ? 'text-ut-red animate-glitch' : 'text-ut-yellow'} mb-2`}>
                     {isGenocide ? 'UNKNOWN' : PLAYER_NAME}
@@ -711,7 +711,7 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="text-center border-t-2 border-dashed border-gray-700 pt-4 mt-auto min-h-[80px] flex flex-col justify-center">
+            <div className="text-center border-t-2 border-dashed border-gray-700 pt-3 min-h-[48px] flex flex-col justify-center">
               {isAttacked ? (
                 <div className="flex flex-col items-center animate-pulse">
                   <span className="font-pixel text-ut-red text-lg md:text-xl whitespace-nowrap">
@@ -844,7 +844,7 @@ const App: React.FC = () => {
 
         {/* Main Display Area */}
         <div
-          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} min-h-[420px] md:h-[480px] p-4 md:p-6 bg-black overflow-hidden`}
+          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} min-h-[420px] ${view === ViewState.SECRET ? 'md:h-auto' : 'md:h-[480px]'} p-4 md:p-6 bg-black overflow-hidden`}
           onClick={() => { if (isTyping()) skipTyping(); }}
         >
           {(view !== ViewState.INTRO) && (

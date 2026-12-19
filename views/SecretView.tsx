@@ -62,7 +62,7 @@ const TERMINAL_INTRO = [
 ];
 
 const Panel: React.FC<{ icon: React.ReactNode; title: string; children: React.ReactNode }> = ({ icon, title, children }) => (
-    <section className="relative border-2 border-ut-yellow/40 bg-gray-950/70 p-5">
+    <section className="relative border-2 border-ut-yellow/40 bg-gray-950/70 p-6">
         <h3 className="flex items-center gap-3 font-8bit text-sm md:text-base text-ut-yellow mb-4">
             <span className="text-ut-yellow">{icon}</span>
             {title}
@@ -260,7 +260,7 @@ export const SecretView: React.FC<SecretViewProps> = ({ route, onClose }) => {
     ];
 
     return (
-        <div className="relative space-y-6 pb-4">
+        <div className="relative space-y-8 pb-4">
             {/* Star field */}
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
                 {STARS.map((star, index) => (
@@ -310,7 +310,7 @@ export const SecretView: React.FC<SecretViewProps> = ({ route, onClose }) => {
             <Panel icon={<Terminal size={18} />} title="TERMINAL">
                 <div
                     ref={terminalRef}
-                    className="h-48 overflow-y-auto custom-scrollbar bg-black border border-white/10 p-3 font-pixel text-xs md:text-sm leading-relaxed"
+                    className="h-56 overflow-y-auto custom-scrollbar bg-black border border-white/10 p-4 font-pixel text-sm leading-relaxed"
                 >
                     {history.map((line, index) => (
                         <p key={index} className={line.startsWith('shoya@') ? 'text-ut-yellow' : 'text-gray-300'}>
@@ -347,7 +347,7 @@ export const SecretView: React.FC<SecretViewProps> = ({ route, onClose }) => {
                 </div>
             </Panel>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Hidden statistics */}
                 <Panel icon={<BarChart3 size={18} />} title="HIDDEN STATISTICS">
                     <div className="space-y-3">

@@ -32,7 +32,7 @@ export const ItemView: React.FC<ItemViewProps> = ({ route }) => {
         * You opened your INVENTORY.
       </div>
 
-      <div className="space-y-6 overflow-y-auto custom-scrollbar pr-2">
+      <div className="my-auto space-y-6 overflow-y-auto custom-scrollbar pr-2">
         {HISTORY.map((item, idx) => (
           <div key={idx} className="flex gap-4 group" onMouseEnter={() => playMenuMove()}>
             <div className="pt-1 opacity-0 group-hover:opacity-100 transition-opacity">

@@ -111,7 +111,7 @@ export const FightView: React.FC<FightViewProps> = ({ route }) => {
       <div className={`mb-4 font-pixel ${isGenocide ? 'text-ut-red' : 'text-gray-400'}`}>
         {isGenocide ? "* But nobody came." : "* You encounter various projects!"}
       </div>
-      <ul className="space-y-4 overflow-y-auto custom-scrollbar pr-2">
+      <ul className="my-auto space-y-4 overflow-y-auto custom-scrollbar pr-2">
         {projects.map((p) => (
           <li
             key={p.id}

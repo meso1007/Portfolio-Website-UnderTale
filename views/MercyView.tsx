@@ -82,7 +82,7 @@ export const MercyView: React.FC<MercyViewProps> = ({ route, onPacifistTrigger }
         <Typewriter text="* The developer is waiting for your input." />
       </div>
 
-      <div className="flex flex-col gap-4 mt-8 overflow-y-auto custom-scrollbar">
+      <div className="my-auto flex flex-col gap-4 overflow-y-auto custom-scrollbar">
         <div className="font-pixel text-gray-400 mb-2">* What will you do?</div>
 
         <a

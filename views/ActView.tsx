@@ -27,7 +27,7 @@ export const ActView: React.FC<ActViewProps> = ({ route }) => {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 mt-4 overflow-y-auto custom-scrollbar pr-2">
+      <div className="my-auto grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4 overflow-y-auto custom-scrollbar pr-2">
         {SKILLS.map((skill) => (
           <div key={skill.name} className="mb-2">
             <div className="flex justify-between items-end mb-1">

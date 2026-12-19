@@ -10,7 +10,7 @@ export const PROJECTS: Project[] = [
     stats: { atk: 20, def: 90 },
     link: 'https://github.com/meso1007/Tagoly',
     demo: 'https://www.tagoly-lp.us/',
-    image: 'https://raw.githubusercontent.com/meso1007/Tagoly/main/assets/readme/demo-crop.gif',
+    image: '/projects/tagoly.gif',
   },
   {
     id: 'p2',
@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     stats: { atk: 30, def: 80 },
     link: 'https://github.com/meso1007/NEXT-QRcodeMessage-WebApp',
     demo: 'https://next-qrcode-message-web-app.vercel.app',
-    image: 'https://raw.githubusercontent.com/meso1007/NEXT-QRcodeMessage-WebApp/main/public/readme/topPage.png',
+    image: '/projects/otodoke.webp',
   },
   {
     id: 'p3',
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     stats: { atk: 85, def: 70 },
     link: 'https://github.com/meso1007/logic-latch',
     demo: 'https://cartes-three.vercel.app',
-    image: 'https://raw.githubusercontent.com/meso1007/logic-latch/main/frontend/public/logo.png',
+    image: '/projects/cartes.webp',
   },
   {
     id: 'p4',
@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     tech: ['Next.js', 'TypeScript', 'Cloudflare Workers', 'Hono', 'Google Places API'],
     stats: { atk: 70, def: 60 },
     link: 'https://github.com/meso1007/Durian-Map',
-    image: 'https://raw.githubusercontent.com/meso1007/Durian-Map/main/designs/durian-map-tropical.png',
+    image: '/projects/durian-map.webp',
   },
   {
     id: 'p5',
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     tech: ['Go', 'Gemini API', 'SQLite', 'Docker', 'Next.js', 'TypeScript'],
     stats: { atk: 55, def: 15 },
     link: 'https://github.com/meso1007/Gas-app',
-    image: '',
+    image: '/projects/gas-insight.webp',
   },
 ];
 

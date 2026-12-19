@@ -45,8 +45,10 @@ export const FightView: React.FC<FightViewProps> = ({ route }) => {
             <div className="border-4 border-white bg-gray-900 p-1 group relative overflow-hidden max-w-xs w-full">
               <div className="aspect-video w-full overflow-hidden relative">
                 <img
-                  src={selectedProject.image || 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&q=80'}
+                  src={selectedProject.image || '/projects/placeholder.svg'}
                   alt={selectedProject.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ease-in-out"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.5)_50%)] bg-[length:100%_4px] pointer-events-none opacity-30"></div>

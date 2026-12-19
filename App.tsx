@@ -11,7 +11,7 @@ import { ItemView } from './views/ItemView';
 import { MercyView } from './views/MercyView';
 import { SecretView } from './views/SecretView';
 import { Ending } from './components/Ending';
-import pixelUser from './assets/pixel-user.png';
+import pixelUser from './assets/pixel-user.webp';
 import { Typewriter } from './components/Typewriter';
 import { playEncounterSequence, playMenuMove, ensureContext, playDamage, playSave, playGlitch, playConfirm, playSelect, playHeartbeat } from './utils/sound';
 import { SoulHeart } from './components/SoulHeart';

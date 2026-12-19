@@ -597,7 +597,7 @@ const App: React.FC = () => {
                   <div
                     onClick={handleAvatarClick}
                     title={isGenocide ? undefined : 'Talk to me'}
-                    className={`mx-auto w-32 h-32 md:w-52 md:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
+                    className={`mx-auto w-48 h-48 sm:w-72 sm:h-72 md:w-52 md:h-52 lg:w-52 lg:h-52 relative border-4 ${isGenocide ? 'border-ut-red' : 'border-white hover:border-ut-yellow cursor-pointer'} bg-black p-2 transition-all duration-75`}
                     style={{
                       filter: isAttacked ? 'sepia(1) saturate(5) hue-rotate(-50deg) contrast(1.5)' : 'none',
                       transform: isAttacked ? 'translateX(-4px)' : 'none'
@@ -636,9 +636,9 @@ const App: React.FC = () => {
 
                   {/* Speech Bubble - Undertale Style */}
                   {!isGenocide && (avatarMessage || showSpeechBubble) && (
-                    <div className="relative z-20 pointer-events-none mx-auto mt-2 mb-1 w-fit max-w-[220px] md:absolute md:left-full md:top-0 md:ml-4 md:mt-0 md:mb-0 md:w-max md:max-w-none">
-                      <div className={`bg-black border-2 px-4 py-2 rounded-lg shadow-lg ${avatarImportant ? 'border-ut-yellow shadow-[0_0_20px_rgba(250,204,21,0.5)]' : 'border-white'}`}>
-                        <span className={`font-pixel text-sm ${avatarImportant ? 'text-ut-yellow' : 'text-white'}`}>
+                    <div className="relative z-20 pointer-events-none mx-auto mt-1.5 mb-1 w-fit max-w-[280px] md:absolute md:left-full md:top-0 md:ml-4 md:mt-0 md:mb-0 sm:max-w-[200px] md:w-max md:max-w-none lg:max-w-none">
+                      <div className={`bg-black border-2 px-3 py-1 sm:px-2.5 sm:py-1 md:px-4 md:py-2 lg:px-4 lg:py-2 rounded-lg shadow-lg ${avatarImportant ? 'border-ut-yellow shadow-[0_0_20px_rgba(250,204,21,0.5)]' : 'border-white'}`}>
+                        <span className={`font-pixel text-[11px] leading-snug sm:text-[11px] sm:leading-snug md:text-sm md:leading-normal lg:text-sm lg:leading-normal ${avatarImportant ? 'text-ut-yellow' : 'text-white'}`}>
                           * {avatarMessage ?? getVisitMessage(visitCount)}
                         </span>
                       </div>
@@ -651,7 +651,7 @@ const App: React.FC = () => {
                   )}
 
                   {/* Name Tag */}
-                  <div className={`relative z-10 mx-auto mt-2 w-40 md:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
+                  <div className={`relative z-10 mx-auto mt-2 w-48 sm:w-72 md:w-52 lg:w-52 text-center bg-black border-2 ${isGenocide ? 'border-ut-red' : 'border-white'} px-2 md:px-3 py-1 whitespace-nowrap`}>
                     <span className={`font-8bit text-[9px] md:text-xs leading-tight ${isGenocide ? 'text-ut-red' : 'text-ut-yellow'} uppercase`}>
                       {isGenocide ? 'ENEMY' : PLAYER_ROLE}
                     </span>
@@ -682,7 +682,7 @@ const App: React.FC = () => {
                   <h1 className={`font-8bit text-2xl md:text-3xl ${isGenocide ? 'text-ut-red animate-glitch' : 'text-ut-yellow'} mb-2`}>
                     {isGenocide ? 'UNKNOWN' : PLAYER_NAME}
                   </h1>
-                  <div className={`flex justify-between font-pixel ${isGenocide ? 'text-ut-red' : 'text-gray-400'} text-sm md:text-base`}>
+                  <div className={`flex justify-between font-pixel ${isGenocide ? 'text-ut-red' : 'text-gray-400'} text-sm md:text-base lg:text-base`}>
                     <span>{isGenocide ? 'LV 99' : `LV ${PLAYER_LV}`}</span>
                     <span>{isGenocide ? 'LOC: VOID' : `LOC: ${city || PLAYER_LOCATION}`}</span>
                   </div>
@@ -702,7 +702,7 @@ const App: React.FC = () => {
                       <Typewriter
                         text={trait}
                         speed={30}
-                        className="text-sm md:text-lg text-white"
+                        className="text-sm sm:text-base md:text-lg lg:text-lg text-white"
                         enableSound={false}
                       />
                     </div>
@@ -844,7 +844,7 @@ const App: React.FC = () => {
 
         {/* Main Display Area */}
         <div
-          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} min-h-[420px] ${view === ViewState.SECRET ? 'md:h-auto' : 'md:h-[480px]'} p-4 md:p-6 bg-black overflow-hidden`}
+          className={`relative w-full border-4 ${isGenocide ? 'border-ut-red animate-pulse' : 'border-white'} min-h-[420px] ${view === ViewState.SECRET ? 'md:h-auto lg:h-auto' : 'md:h-[480px] lg:h-[480px]'} p-4 md:p-6 bg-black overflow-hidden`}
           onClick={() => { if (isTyping()) skipTyping(); }}
         >
           {(view !== ViewState.INTRO) && (

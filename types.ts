@@ -46,4 +46,6 @@ export interface GuestbookEntry {
   name: string;
   message: string;
   date: string;
+  /** True for the built-in sample entries shown before real posts exist. */
+  sample?: boolean;
 }

@@ -21,11 +21,11 @@ const daysAgo = (days: number): string => {
 
 // Seed entries so the guestbook feels alive before real visitors arrive.
 const SEED_ENTRIES: GuestbookEntry[] = [
-  { id: "seed-1", name: "mika_404", message: "the secret room is real. i am not joking.", date: daysAgo(1) },
-  { id: "seed-2", name: "sora.dev", message: "the menu has an order. found it by accident.", date: daysAgo(2) },
-  { id: "seed-3", name: "KENTA", message: "Tagoly is actually useful. nice work.", date: daysAgo(4) },
-  { id: "seed-4", name: "nightowl", message: "chiptune at 2am hits different", date: daysAgo(6) },
-  { id: "seed-5", name: "pixelpanda", message: "ポートフォリオがゲームみたいで楽しい！", date: daysAgo(9) },
+  { id: "seed-1", sample: true, name: "mika_404", message: "the secret room is real. i am not joking.", date: daysAgo(1) },
+  { id: "seed-2", sample: true, name: "sora.dev", message: "the menu has an order. found it by accident.", date: daysAgo(2) },
+  { id: "seed-3", sample: true, name: "KENTA", message: "Tagoly is actually useful. nice work.", date: daysAgo(4) },
+  { id: "seed-4", sample: true, name: "nightowl", message: "chiptune at 2am hits different", date: daysAgo(6) },
+  { id: "seed-5", sample: true, name: "pixelpanda", message: "ポートフォリオがゲームみたいで楽しい！", date: daysAgo(9) },
 ];
 
 const mergeEntries = (apiEntries: GuestbookEntry[]): GuestbookEntry[] => {
@@ -44,6 +44,8 @@ export const SavePoint: React.FC = () => {
   const [message, setMessage] = useState("");
   const [view, setView] = useState<'MENU' | 'GUESTBOOK' | 'THANKS'>('MENU');
   const [openedFromEnding, setOpenedFromEnding] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Connection State
   const [isOffline, setIsOffline] = useState(false);
@@ -91,13 +93,16 @@ export const SavePoint: React.FC = () => {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !message) return;
+    if (!name.trim() || !message.trim()) return;
 
+    setFormError(null);
     playSave();
 
     const newEntryPayload = {
-      name: name.toUpperCase(),
-      message,
+      name: name.trim().toUpperCase(),
+      message: message.trim(),
+      // Honeypot: must stay empty for real users.
+      website,
       // Date is set by server, but we set it here for optimistic UI/Offline mode
       date: new Date().toISOString().split('T')[0]
     };
@@ -112,6 +117,14 @@ export const SavePoint: React.FC = () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newEntryPayload)
         });
+        if (res.status === 429) {
+          setFormError("Too many messages. Please try again in a few minutes.");
+          return;
+        }
+        if (res.status === 400) {
+          setFormError("Please check your name (max 12) and message (max 50).");
+          return;
+        }
         if (res.ok) {
           success = true;
           await fetchEntries(); // Refresh list from server
@@ -137,6 +150,7 @@ export const SavePoint: React.FC = () => {
     unlockAchievement('guestbook');
     setName("");
     setMessage("");
+    setWebsite("");
     setView(openedFromEnding ? 'THANKS' : 'MENU');
   };
 
@@ -184,7 +198,7 @@ export const SavePoint: React.FC = () => {
                     : 'FEEDBACK SENT'}
               </span>
               <span className="font-pixel text-gray-400 text-sm">
-                {view === 'MENU' ? `LV ${PLAYER_LV}` : `${entries.length} RECORDS`}
+                {view === 'MENU' ? `LV ${PLAYER_LV}` : `${entries.filter(entry => !entry.sample).length} RECORDS`}
               </span>
             </div>
 
@@ -244,9 +258,23 @@ export const SavePoint: React.FC = () => {
                       onClick={() => playSelect()}
                     />
                   </div>
+                  {/* Honeypot field: hidden from humans, tempting to bots. */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={website}
+                    onChange={e => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+                  {formError && (
+                    <p className="font-pixel text-xs text-ut-red">{formError}</p>
+                  )}
                   <button
                     type="submit"
-                    disabled={!name || !message || isLoading}
+                    disabled={!name.trim() || !message.trim() || isLoading}
                     className="w-full bg-ut-yellow text-black font-8bit py-2 text-xs disabled:opacity-50 hover:opacity-90 transition-opacity"
                   >
                     {isLoading ? "SAVING..." : "SAVE RECORD"}
@@ -273,12 +301,17 @@ export const SavePoint: React.FC = () => {
                     <div className="text-center font-pixel text-gray-500 animate-pulse">* Loading...</div>
                   )}
                   {entries.map(entry => (
-                    <div key={entry.id} className="font-pixel group">
-                      <div className="flex justify-between text-ut-yellow text-sm group-hover:text-white transition-colors">
-                        <span>{entry.name}</span>
+                    <div key={entry.id} className={`font-pixel group ${entry.sample ? 'opacity-70' : ''}`}>
+                      <div className={`flex justify-between text-sm transition-colors ${entry.sample ? 'text-gray-400' : 'text-ut-yellow group-hover:text-white'}`}>
+                        <span className="flex items-center gap-2">
+                          {entry.name}
+                          {entry.sample && (
+                            <span className="font-8bit text-[7px] border border-gray-600 text-gray-500 px-1 py-0.5">SAMPLE</span>
+                          )}
+                        </span>
                         <span className="text-gray-500 text-xs">{entry.date}</span>
                       </div>
-                      <div className="text-white pl-2 border-l-2 border-gray-800 ml-1 mt-1 break-words">
+                      <div className={`pl-2 border-l-2 border-gray-800 ml-1 mt-1 break-words ${entry.sample ? 'text-gray-400' : 'text-white'}`}>
                         {entry.message}
                       </div>
                     </div>

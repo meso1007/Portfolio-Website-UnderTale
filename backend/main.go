@@ -3,9 +3,13 @@ package main
 import (
 	"encoding/json"
 	"log"
+	"net"
 	"net/http"
 	"os"
+	"strings"
+	"sync"
 	"time"
+	"unicode/utf8"
 
 	"github.com/joho/godotenv"
 	"github.com/jomei/notionapi"
@@ -23,6 +27,8 @@ type NewEntryRequest struct {
 	Name    string `json:"name"`
 	Message string `json:"message"`
 	Date    string `json:"date,omitempty"`
+	// Honeypot field: real users never fill this hidden input.
+	Website string `json:"website,omitempty"`
 }
 
 type Project struct {
@@ -36,6 +42,56 @@ type Project struct {
 	} `json:"stats"`
 	Link  string `json:"link"`
 	Image string `json:"image"`
+}
+
+const (
+	maxNameRunes    = 12
+	maxMessageRunes = 50
+	rateLimitWindow = 10 * time.Minute
+	rateLimitMax    = 3
+)
+
+var (
+	rateMu  sync.Mutex
+	rateLog = make(map[string][]time.Time)
+)
+
+func clientIP(r *http.Request) string {
+	if ip := strings.TrimSpace(r.Header.Get("Fly-Client-IP")); ip != "" {
+		return ip
+	}
+	if xff := r.Header.Get("X-Forwarded-For"); xff != "" {
+		return strings.TrimSpace(strings.Split(xff, ",")[0])
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err == nil {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+// allowSubmission permits up to rateLimitMax posts per IP per rateLimitWindow.
+func allowSubmission(ip string) bool {
+	now := time.Now()
+	cutoff := now.Add(-rateLimitWindow)
+
+	rateMu.Lock()
+	defer rateMu.Unlock()
+
+	recent := make([]time.Time, 0, len(rateLog[ip]))
+	for _, t := range rateLog[ip] {
+		if t.After(cutoff) {
+			recent = append(recent, t)
+		}
+	}
+
+	if len(recent) >= rateLimitMax {
+		rateLog[ip] = recent
+		return false
+	}
+
+	rateLog[ip] = append(recent, now)
+	return true
 }
 
 var notionClient *notionapi.Client
@@ -226,6 +282,9 @@ func saveEntryHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Cap request body size to keep abuse cheap.
+	r.Body = http.MaxBytesReader(w, r.Body, 2048)
+
 	var req NewEntryRequest
 	err := json.NewDecoder(r.Body).Decode(&req)
 	if err != nil {
@@ -233,8 +292,32 @@ func saveEntryHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	req.Name = strings.TrimSpace(req.Name)
+	req.Message = strings.TrimSpace(req.Message)
+
+	// Honeypot: bots that fill the hidden field are rejected.
+	if req.Website != "" {
+		http.Error(w, "Invalid request", http.StatusBadRequest)
+		return
+	}
+
 	if req.Name == "" || req.Message == "" {
 		http.Error(w, "Name and message are required", http.StatusBadRequest)
+		return
+	}
+
+	if utf8.RuneCountInString(req.Name) > maxNameRunes {
+		http.Error(w, "Name is too long (max 12 characters)", http.StatusBadRequest)
+		return
+	}
+
+	if utf8.RuneCountInString(req.Message) > maxMessageRunes {
+		http.Error(w, "Message is too long (max 50 characters)", http.StatusBadRequest)
+		return
+	}
+
+	if !allowSubmission(clientIP(r)) {
+		http.Error(w, "Too many messages. Please try again later.", http.StatusTooManyRequests)
 		return
 	}
 

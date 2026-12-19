@@ -122,6 +122,12 @@ See `.env.example`. For local function development with `vercel dev`, create `.e
 Pushing to `main` triggers a Vercel production deployment (frontend and `/api/guestbook`).
 DNS is managed on Cloudflare; the apex domain redirects to `https://www.shoyahoriuchi.com/`.
 
+If Vercel ever misses a push, deploy manually from this linked project:
+
+```bash
+npm run deploy
+```
+
 GitHub Actions runs lint, typecheck and build on pushes and pull requests (`.github/workflows/ci.yml`).
 
 ## Credits

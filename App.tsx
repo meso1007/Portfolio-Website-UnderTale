@@ -636,7 +636,7 @@ const App: React.FC = () => {
 
                   {/* Speech Bubble - Undertale Style */}
                   {!isGenocide && (avatarMessage || showSpeechBubble) && (
-                    <div className="absolute z-20 pointer-events-none left-1/2 -translate-x-1/2 top-2 w-max max-w-[220px] md:left-full md:top-0 md:ml-4 md:translate-x-0 md:max-w-none">
+                    <div className="relative z-20 pointer-events-none mx-auto mt-2 mb-1 w-fit max-w-[220px] md:absolute md:left-full md:top-0 md:ml-4 md:mt-0 md:mb-0 md:w-max md:max-w-none">
                       <div className={`bg-black border-2 px-4 py-2 rounded-lg shadow-lg ${avatarImportant ? 'border-ut-yellow shadow-[0_0_20px_rgba(250,204,21,0.5)]' : 'border-white'}`}>
                         <span className={`font-pixel text-sm ${avatarImportant ? 'text-ut-yellow' : 'text-white'}`}>
                           * {avatarMessage ?? getVisitMessage(visitCount)}

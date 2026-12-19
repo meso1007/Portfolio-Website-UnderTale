@@ -79,8 +79,6 @@ export const ArchiveEnding: React.FC<ArchiveEndingProps> = ({ onStay, onReturnTi
 
     const [visitCount] = useState(() => readNumber(localStorage, 'visit_count', 1));
     const [resetCount] = useState(() => readNumber(sessionStorage, 'undertale_reset_count', 0));
-    const [spared] = useState(() => isAchievementUnlocked('pacifist'));
-    const [killed] = useState(() => isAchievementUnlocked('genocide'));
     const [leftMessage] = useState(() => isAchievementUnlocked('guestbook'));
 
     // Let the stars breathe before the story begins.

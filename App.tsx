@@ -14,7 +14,6 @@ import { Ending } from './components/Ending';
 import pixelUser from './assets/pixel-user.webp';
 import { Typewriter } from './components/Typewriter';
 import { playEncounterSequence, playMenuMove, ensureContext, playDamage, playSave, playGlitch, playConfirm, playSelect, playHeartbeat } from './utils/sound';
-import { SoulHeart } from './components/SoulHeart';
 import { SavePoint } from './components/SavePoint';
 import { BgmTrack, isBgmMuted, startBgm, setBgmTrack, toggleBgmMuted } from './utils/bgm';
 import { isTyping, skipTyping } from './utils/typing';
@@ -114,7 +113,6 @@ const bgmTrackFor = (route: GameRoute): BgmTrack => {
 const App: React.FC = () => {
   const [visitCount, setVisitCount] = useState<number>(0);
   const [city, setCity] = useState<string | null>(null);
-  const [avatarUrl, setAvatarUrl] = useState<string>(''); // Initial avatar URL
   const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [view, setView] = useState<ViewState>(ViewState.INTRO);
   const [showControls, setShowControls] = useState<boolean>(false);
@@ -199,7 +197,6 @@ const App: React.FC = () => {
     }
 
     // Set initial avatar URL
-    setAvatarUrl(`https://api.dicebear.com/9.x/pixel-art/svg?seed=${PLAYER_NAME}`);
   }, []);
 
   // Auto-hide speech bubble after 10 seconds
@@ -283,10 +280,6 @@ const App: React.FC = () => {
       return () => clearTimeout(timer);
     }
   }, [hasStarted, view, showControls, gameRoute]);
-
-  const handleImageError = () => {
-    setAvatarUrl(`https://api.dicebear.com/9.x/pixel-art/svg?seed=${PLAYER_NAME}`);
-  };
 
   const showAvatarLine = (text: string, important: boolean, duration: number) => {
     setAvatarMessage(text);
@@ -611,7 +604,6 @@ const App: React.FC = () => {
                     ) : (
                       <img
                         src={avatarSrc}
-                        onError={handleImageError}
                         alt="Player Avatar"
                         className={`w-full h-full object-contain ${!isAttacked ? 'animate-float' : ''}`}
                         style={{

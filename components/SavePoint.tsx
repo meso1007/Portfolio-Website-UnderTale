@@ -60,7 +60,7 @@ export const SavePoint: React.FC = () => {
       const data = await res.json();
       setEntries(mergeEntries(data));
       setIsOffline(false);
-    } catch (e) {
+    } catch {
       console.log("Backend not reachable, switching to Offline Mode (LocalStorage).");
       setIsOffline(true);
       const saved = localStorage.getItem('undertale_guestbook');
@@ -131,7 +131,7 @@ export const SavePoint: React.FC = () => {
         } else {
           throw new Error("Save failed");
         }
-      } catch (e) {
+      } catch {
         setIsOffline(true); // Fallback to offline if request fails
       }
     }

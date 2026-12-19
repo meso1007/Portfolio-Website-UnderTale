@@ -93,7 +93,7 @@ export const SKILLS: Skill[] = [
 export const HISTORY: Experience[] = [
   {
     role: 'FULL-STACK ENGINEER',
-    company: '??????',
+    company: 'RAKUTEN',
     year: '2026 - PRESENT',
     description: 'Ships features end to end: Java / Spring Boot APIs, Vue.js UI, Kubernetes and CI/CD.',
   },

@@ -58,7 +58,11 @@ export const ItemView: React.FC<ItemViewProps> = ({ route }) => {
         )}
 
         <div className="mt-8 border-t border-white/20 pt-4 pb-4">
-           <div
+           <a
+             href="/resume.pdf"
+             download="Shoya-Horiuchi-Resume.pdf"
+             target="_blank"
+             rel="noopener noreferrer"
              className="flex gap-4 group cursor-pointer"
              onMouseEnter={() => playMenuMove()}
              onClick={() => playSave()}
@@ -69,7 +73,7 @@ export const ItemView: React.FC<ItemViewProps> = ({ route }) => {
              <span className="font-8bit text-ut-yellow text-sm hover:underline">
                USE ITEM: DOWNLOAD RESUME (PDF)
              </span>
-           </div>
+           </a>
         </div>
       </div>
     </div>
